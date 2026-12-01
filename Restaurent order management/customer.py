@@ -25,7 +25,7 @@ class Customer(Person):
             if _key(cart_item.name) == _key(item_name):
                 self.cart.remove_item_from_cart(cart_item)
                 return
-        print(f"{cart_item.name} not added in cart.")
+        print(f"{item_name.name} not added in cart.")
 
     def view_cart(self):
         if self.cart.items:
