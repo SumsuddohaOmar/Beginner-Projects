@@ -15,10 +15,11 @@ class Order:
         current = self.items.get(item_name, 0)
         if current + quantity <= item.quantity:
             if item_name in self.items:
-                self.items[item_name] = (item, quantity + item.quantity)
+                item,item_quantity = self.items[item_name]
+                self.items[item.name] = (item,item_quantity + quantity)
                 print(f"{quantity}pcs {item.name} added to cart.")
             else:
-                self.items[item_name] = (item, quantity)
+                self.items[item.name] = (item,quantity)
                 print(f"{quantity}pcs {item.name} added to cart.")
         else:
             print(
