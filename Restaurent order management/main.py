@@ -5,6 +5,13 @@ from order import Item
 from menu import Menu
 from restaurant import Restaurant
 
+def input_validation(prompt):
+    while True:
+        try:
+            option = int(input(prompt))
+            return option
+        except ValueError:
+            print("Please enter a numeric number.")
 
 def customer_menu(restaurant):
     print("\n--- Create Account ---")
@@ -24,22 +31,22 @@ def customer_menu(restaurant):
         print("4. View cart")
         print("5. Pay bill")
         print("0. Back")
-        choice = input("Choose: ")
-
+        choice = input("Enter option: ")
+        
         if choice == "1":
             restaurant.menu.show_items()
         elif choice == "2":
             item_name = input("Item name: ")
-            quantity = int(input("Quantity: "))
+            quantity = input_validation("Quantity: ")
             customer.order_item(item_name, restaurant.menu, quantity)
         elif choice == "3":
             customer.remove_order(input("Item name: "))
         elif choice == "4":
             customer.view_cart()
         elif choice == "5":
-            customer.view_cart()
-            given_bill = int(input("Amount given: "))
-            customer.pay_bill(given_bill, restaurant.menu)
+            if customer.view_cart():
+                given_bill = input_validation("Enter the amount: ")
+                customer.pay_bill(given_bill, restaurant.menu)
         elif choice == "0":
             break
         else:
@@ -56,16 +63,16 @@ def admin_menu(restaurant):
         print("5. Add employee")
         print("6. View employees")
         print("0. Back")
-        choice = input("Choose: ")
+        choice = input('Enter option: ')
 
         if choice == "1":
             name = input("Item name: ")
-            price = int(input("Price: "))
-            quantity = int(input("Quantity: "))
+            price = input_validation("Price: ")
+            quantity = input_validation("Quantity: ")
             restaurant.menu.add_item(Item(name, price, quantity))
         elif choice == "2":
             name = input("Item name: ")
-            quantity = int(input("Quantity: "))
+            quantity = input_validation("Quantity: ")
             restaurant.menu.add_item_quantity(name, quantity)
         elif choice == "3":
             restaurant.menu.show_items()
@@ -76,9 +83,9 @@ def admin_menu(restaurant):
             phone = input("Phone: ")
             email = input("Email: ")
             address = input("Address: ")
-            age = int(input("Age: "))
+            age = input_validation("Age: ")
             designation = input("Designation: ")
-            salary = int(input("Salary: "))
+            salary = input_validation("Salary: ")
             restaurant.add_employee(
                 Employee(name, phone, email, address, age, designation, salary)
             )

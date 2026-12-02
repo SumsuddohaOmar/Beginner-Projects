@@ -21,21 +21,18 @@ class Customer(Person):
             print("Item not found.")
 
     def remove_order(self, item_name):
-        for cart_item in self.cart.items:
-            if _key(cart_item.name) == _key(item_name):
-                self.cart.remove_item_from_cart(cart_item)
-                return
-        print(f"{item_name.name} not added in cart.")
+        self.cart.remove_item_from_cart(item_name)
 
     def view_cart(self):
         if self.cart.items:
             print(f"{'Name':<15}{'Price':<8}{'Quantity':<8}")
         else:
             print("Cart is empty.")
-        for item, quantity in self.cart.items.items():
+            return False
+        for item, quantity in self.cart.items.values():
             print(f"{item.name:<15}{item.price:<8}{quantity:<8}")
-
         print(f"Total Bill : {self.cart.total_price}")
+        return True
 
     def pay_bill(self, given_bill, menu):
         if not self.cart.items:
@@ -43,12 +40,11 @@ class Customer(Person):
             return
         else:
             cart_problem = []
-            for ord_item in self.cart.items:
+            for ord_item,quantity in self.cart.items.values():
                 menu_item = menu.search_item(ord_item.name)
-                current = self.cart.items.get(ord_item, 0)
-                if menu_item is None or menu_item.price is not ord_item.price:
+                if menu_item is None or menu_item.price != ord_item.price:
                     cart_problem.append((ord_item.name,"Item changed in menu, Please order again."))
-                elif menu_item.quantity < current:
+                elif menu_item.quantity < quantity:
                     cart_problem.append((ord_item.name,f"{ord_item.name} : {menu_item.quantity}pcs left."))
             if not cart_problem:
                 if given_bill < self.cart.total_price:
