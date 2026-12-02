@@ -17,12 +17,52 @@ class School:
         
     def student_admission(self):
         pass
-    def calculate_grade(self, marks):
-        pass
-    def grade_to_value(self,grade):
-        pass
-    def value_to_grade(self,value):
-        pass
+    @staticmethod
+    def calculate_grade(marks):
+        if marks >=80:
+            return "A+"
+        elif marks >=70:
+            return "A"
+        elif marks >=60:
+            return "B"
+        elif marks >=50:
+            return "C"
+        elif marks >=33:
+            return "D"
+        elif marks < 33:
+            return "F"
+    
+    @staticmethod
+    def grade_to_value(grade):
+        if grade == "A+":
+            return 5
+        elif grade == "A":
+            return 4
+        elif grade == "B":
+            return 3.5
+        elif grade == "C":
+            return 3
+        elif grade == "D":
+            return 2
+        elif grade == "F":
+            return 1
+        
+    
+    @staticmethod
+    def value_to_grade(value):
+        if value >= 5:
+            return "A+"
+        elif value >=4:
+            return "A"
+        elif value >= 3.5:
+            return "B"
+        elif value >= 3:
+            return "C"
+        elif value >=2:
+            return "D"
+        elif value < 2:
+            return "F"
+        
     def __repr__(self):
         pass
 
@@ -54,7 +94,20 @@ class Teacher(Person):
     
     def evaluate_exam(self,max_marks):
         return random.randint(0,max_marks)
-
+    
+class Subject:
+    def __init__(self, name, teacher, max_marks, pass_marks):
+        self.name = name
+        self.teacher = teacher
+        self.max_marks = max_marks
+        self.pass_marks = pass_marks
+        
+    def exam(self, students):
+        for student in students:
+            student.marks[self.name] = self.teacher.evaluate_exam(self.max_marks)
+            student.grades[self.name] = School.calculate_grade(student.marks[self.name])
+    
+    
 class Student(Person):
     def __init__(self, name, enr_cls):
         super().__init__(name)
@@ -63,4 +116,19 @@ class Student(Person):
         self.grades = {}
         self.final_grade = None
     
+    def calculate_final_grade(self):
+        value = []
+        for grade in self.grades.values():
+            value.append(School.grade_to_value(grade))
+        avg = sum(value)/ len(value)
+        self.final_grade = School.value_to_grade(avg)
+    
+
+t = Teacher("Mr. Karim")
+math = Subject("Math", t, 100, 33)
+s1 = Student("Rahim", 8)
+s2 = Student("Karim", 8)
+math.exam([s1, s2])
+print(s1.marks, s1.grades)
+print(s2.marks, s2.grades)
     
