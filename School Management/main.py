@@ -1,14 +1,13 @@
 import random
 
 
-
 class School:
     def __init__(self,name,address):
         self.name = name
         self.address = address
         self.teachers = {}
         self.classrooms = {}
-
+        
     def add_classroom(self, classroom):
         self.classrooms[classroom.name] = classroom
 
@@ -70,7 +69,14 @@ class School:
             return "F"
 
     def __repr__(self):
-        return f"School Name : {self.name}\nAddress : {self.address}"
+        text = f"School Name : {self.name}\nAddress : {self.address}"
+        for classroom in self.classrooms.values():
+            text += f"\nClassroom : {classroom.name}"
+            for student in classroom.students:
+                mark_text = " , ".join(f"{k} : {v}" for k,v in student.marks.items())
+                text += f"\n\t{student.name} -> {mark_text}"
+        return text
+                
 
 class ClassRoom:
     def __init__(self,name):
@@ -132,7 +138,7 @@ class Student(Person):
             value.append(School.grade_to_value(grade))
         avg = sum(value)/ len(value)
         self.final_grade = School.value_to_grade(avg)
-
+        
 school = School("ABC", "Tabuk")
 t = Teacher("Mr. Karim")
 math = Subject("Math", t, 100, 33)
@@ -140,6 +146,7 @@ english = Subject("English", t, 100, 33)
 s1 = Student("Rahim", 8)
 s2 = Student("Karim", 8)
 eight = ClassRoom("Eight")
+school.add_classroom(eight)
 eight.add_student(s1)
 eight.add_student(s2)
 eight.add_subject(math)
